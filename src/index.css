@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Relationship Wrapped Design System - Spotify-inspired romantic theme */
+
+@layer base {
+  :root {
+    /* Core backgrounds */
+    --background: 0 0% 5%;
+    --foreground: 0 0% 98%;
+
+    /* Card surfaces */
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Primary - Romantic pink */
+    --primary: 330 80% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Deep purple */
+    --secondary: 280 60% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted tones */
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    /* Accent - Warm coral */
+    --accent: 15 90% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 330 80% 60%;
+
+    --radius: 0.5rem;
+
+    /* Romantic gradient stops */
+    --gradient-start: 330 80% 60%;
+    --gradient-mid: 300 70% 50%;
+    --gradient-end: 280 60% 45%;
+    
+    /* Story accent colors */
+    --story-pink: 330 85% 65%;
+    --story-purple: 280 70% 55%;
+    --story-coral: 15 85% 60%;
+    --story-gold: 45 90% 55%;
+   
+   /* Spotify green for play button */
+   --spotify-green: 141 73% 42%;
+    
+    /* Sidebar (keeping for compatibility) */
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 330 80% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 330 80% 60%;
+  }
+
+  .dark {
+    /* Same as light - this is a dark-first design */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  /* Romantic gradients */
+  .gradient-romantic {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--gradient-start)) 0%,
+      hsl(var(--gradient-mid)) 50%,
+      hsl(var(--gradient-end)) 100%
+    );
+  }
+  
+  .gradient-story-pink {
+    background: linear-gradient(
+      180deg,
+      hsl(330, 70%, 25%) 0%,
+      hsl(340, 75%, 15%) 100%
+    );
+  }
+  
+  .gradient-story-purple {
+    background: linear-gradient(
+      180deg,
+      hsl(280, 60%, 30%) 0%,
+      hsl(290, 50%, 15%) 100%
+    );
+  }
+  
+  .gradient-story-coral {
+    background: linear-gradient(
+      180deg,
+      hsl(15, 70%, 30%) 0%,
+      hsl(20, 60%, 15%) 100%
+    );
+  }
+  
+  .gradient-story-dark {
+    background: linear-gradient(
+      180deg,
+      hsl(0, 0%, 12%) 0%,
+      hsl(0, 0%, 5%) 100%
+    );
+  }
+
+  /* Text shadows for dramatic effect */
+  .text-shadow-glow {
+    text-shadow: 0 0 40px hsla(var(--primary), 0.5);
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: hsla(0, 0%, 100%, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid hsla(0, 0%, 100%, 0.1);
+  }
+  
+  /* Story typography */
+  .text-story-xl {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  
+  .text-story-lg {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  
+  .text-story-stat {
+    font-size: clamp(4rem, 15vw, 8rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+}
