@@ -79,7 +79,7 @@
                  scale: 1 - Math.abs(offset) * 0.1,
                  x: offset * 20,
                  opacity: Math.abs(offset) > 1 ? 0 : 0.5 - Math.abs(offset) * 0.3,
-                 zIndex: 10 - Math.abs(offset),
+                 zIndex: -10 - Math.abs(offset),
                }}
                className="absolute inset-4 rounded-2xl bg-muted"
              />
@@ -103,7 +103,7 @@
              dragConstraints={{ left: 0, right: 0 }}
              dragElastic={1}
              onDragEnd={handleDragEnd}
-             className="absolute inset-0 cursor-grab active:cursor-grabbing"
+             className="absolute inset-0 cursor-grab active: className cursor-grabbing z-10"
              onClick={(e) => e.stopPropagation()}
            >
              <div className="w-full h-full rounded-2xl overflow-hidden shadow-2xl">
